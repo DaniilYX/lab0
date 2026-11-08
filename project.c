@@ -14,7 +14,7 @@ int sort_matr(int massive[NMAX][NMAX], int str, int stb, int *h);
 
 int main()
 {
-    system("chcp 1251 > nul");
+    system("chcp 65001");
 
     int k, t;
     int str, stb;
@@ -43,10 +43,11 @@ int main()
             printf("Исходная матрица:\n");
             for (int i = 0; i < str; i++) {
                 for (int j = 0; j < stb; j++) {
-                    printf(" %d", massive[i][j]);
+                    printf("%4d ", massive[i][j]);
                 }
                 printf("\n");
             }
+            printf("\n");
 
             haracteristic(massive, str, stb, h);
             sort_matr(massive, str, stb, h);
@@ -54,10 +55,16 @@ int main()
             printf("Отсортированная матрица:\n");
             for (int i = 0; i < str; i++) {
                 for (int j = 0; j < stb; j++) {
-                    printf(" %d", massive[i][j]);
+                    printf("%4d ", massive[i][j]);
                 }
                 printf("\n");
             }
+            printf("\n");
+            for (int k = 0; k < stb; k++) {
+                printf("(%2d) ", h[k]);
+            }
+            printf("\n");
+
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
             scanf(" %d", &t);
         }
@@ -69,10 +76,11 @@ int main()
             printf("Исходная матрица:\n");
             for (int i = 0; i < str; i++) {
                 for (int j = 0; j < stb; j++) {
-                    printf(" %d", massive[i][j]);
+                    printf("%4d ", massive[i][j]);
                 }
                 printf("\n");
             }
+            printf("\n");
 
             haracteristic(massive, str, stb, h);
             sort_matr(massive, str, stb, h);
@@ -80,10 +88,16 @@ int main()
             printf("Отсортированная матрица:\n");
             for (int i = 0; i < str; i++) {
                 for (int j = 0; j < stb; j++) {
-                    printf(" %d", massive[i][j]);
+                    printf("%4d ", massive[i][j]);
                 }
                 printf("\n");
             }
+            printf("\n");
+            for (int k = 0; k < stb; k++) {
+                printf("(%2d) ", h[k]);
+            }
+            printf("\n");
+            
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
             scanf(" %d", &t);
         }
@@ -132,7 +146,7 @@ int vvod_random(int massive[NMAX][NMAX], int str, int stb) {
     return 1;
 }
 
-int haracteristic(int massive[NMAX][NMAX], int str, int stb, int h[]) {
+int haracteristic(int massive[NMAX][NMAX], int str, int stb, int *h) {
     for (int j = 0; j < stb; j++) {
         h[j] = 0;
     }
@@ -147,7 +161,7 @@ int haracteristic(int massive[NMAX][NMAX], int str, int stb, int h[]) {
     return 1;
 }
 
-int sort_matr(int massive[NMAX][NMAX], int str, int stb, int h[]) {
+int sort_matr(int massive[NMAX][NMAX], int str, int stb, int *h) {
     for (int i = 0; i < stb - 1; i++) {
         for (int j = 0; j < stb - 1 - i; j++) {
             if (h[j] > h[j + 1]) {
