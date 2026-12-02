@@ -1,7 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#define NMAX 100
+
+int vvod(int **massive, int str, int stb);
+int vvod_random(int **massive, int str, int stb);
+int vvod_f();
+int haracteristic(int **massive, int str, int stb, int *h);
+int sort_matr(int **massive, int str, int stb, int *h);
+
 
 int main()
 {
@@ -9,8 +15,8 @@ int main()
 
     int k, t;
     int str, stb;
-    int massive[NMAX][NMAX];
-    int h[NMAX];
+    int **massive;
+    int *h;
 
     do {
         
@@ -29,22 +35,83 @@ int main()
 
         if (k == 1) {
             do {
-                printf("Введите количество строк:\n");
-                scanf("%d", &str);
-            } while (str < 1 || str > NMAX);
-
-            do {
-                printf("Введите количество столбцов:\n");
-                scanf("%d", &stb);
-            } while (stb < 1 || stb > NMAX);
-
-            printf("Введите элементы матрицы:\n");
+            printf("Введите количество строк > ");
+            scanf("%d", &str);
+            printf("Введите количество столбцов > ");
+            scanf("%d", &stb);
+            } while (str < 1 || stb < 1);
+            massive = (int**)malloc(str * sizeof(int*));
+            if (massive == NULL) {
+                return 2;
+            }
             for (int i = 0; i < str; i++) {
-                for (int j = 0; j < stb; j++) {
-                    printf("A[%d][%d] = ", i + 1, j + 1);
-                    scanf("%d", &massive[i][j]);
+                massive[i] = (int*)malloc(stb * sizeof(int));
+                if (massive[i] == NULL) {
+                    return 2;
                 }
             }
+            h = (int*)calloc(stb, sizeof(int));
+            if (h == NULL) {
+                return 2;
+            }
+
+            vvod(massive, str, stb);
+
+            printf("Исходная матрица:\n");
+            for (int i = 0; i < str; i++) {
+                for (int j = 0; j < stb; j++) {
+                    printf("%4d ", massive[i][j]);
+                }
+                printf("\n");
+            }
+            printf("\n");
+            haracteristic(massive, str, stb, h);
+            sort_matr(massive, str, stb, h);
+
+            printf("Отсортированная матрица:\n");
+            for (int i = 0; i < str; i++) {
+                for (int j = 0; j < stb; j++) {
+                    printf("%4d ", massive[i][j]);
+                }
+                printf("\n");
+            }
+            printf("\n");
+            for (int k = 0; k < stb; k++) {
+                printf("(%2d) ", h[k]);
+            }
+            printf("\n");
+
+            free(massive);
+            free(h);
+            printf("Вернуться в меню? - Да (1) / Нет (0): ");
+            scanf(" %d", &t);
+        }
+
+        if (k == 2) {
+            srand(time(NULL));
+            do {
+            printf("Введите количество строк > ");
+            scanf("%d", &str);
+            printf("Введите количество столбцов > ");
+            scanf("%d", &stb);
+            } while (str < 1 || stb < 1);
+            massive = (int**)malloc(str * sizeof(int*));
+            if (massive == NULL) {
+                return 2;
+            }
+            for (int i = 0; i < str; i++) {
+                massive[i] = (int*)malloc(stb * sizeof(int));
+                if (massive[i] == NULL) {
+                    return 2;
+                }
+            }
+            h = (int*)calloc(stb, sizeof(int));
+            if (h == NULL) {
+                return 2;
+            }
+
+            vvod_random(massive, str, stb);
+
             printf("Исходная матрица:\n");
             for (int i = 0; i < str; i++) {
                 for (int j = 0; j < stb; j++) {
@@ -54,100 +121,8 @@ int main()
             }
             printf("\n");
 
-            for (int j = 0; j < stb; j++) {
-                h[j] = 0;
-            }
-
-            for (int j = 0; j < stb; j++) {
-                for (int i = 0; i < str; i++) {
-                    if (massive[i][j] < 0 && abs(massive[i][j]) % 2 != 0) {
-                        h[j] += abs(massive[i][j]);
-                    }
-                }
-            }
-
-            for (int i = 0; i < stb - 1; i++) {
-                for (int j = 0; j < stb - 1 - i; j++) {
-                    if (h[j] > h[j + 1]) {
-                        int t = h[j];
-                        h[j] = h[j + 1];
-                        h[j + 1] = t;
-                        for (int k = 0; k < str; k++) {
-                        int v = massive[k][j];
-                        massive[k][j] = massive[k][j + 1];
-                        massive[k][j + 1] = v;
-                        }
-                    }
-                }
-            }
-
-            printf("Отсортированная матрица:\n");
-            for (int i = 0; i < str; i++) {
-                for (int j = 0; j < stb; j++) {
-                    printf("%4d ", massive[i][j]);
-                }
-                printf("\n");
-            }
-
-            printf("\n");
-            for (int k = 0; k < stb; k++) {
-                printf("(%2d) ", h[k]);
-            }
-            printf("\n");
-
-            printf("Вернуться в меню? - Да (1) / Нет (0): ");
-            scanf(" %d", &t);
-        }
-
-        if (k == 2) {
-            do {
-                printf("Введите количество строк:\n");
-                scanf("%d", &str);
-            } while (str < 1 || str > NMAX);
-
-            do {
-                printf("Введите количество столбцов:\n");
-                scanf("%d", &stb);
-            } while (stb < 1 || stb > NMAX);
-
-            printf("Матрица заполнена случайными числами:\n");
-            srand(time(NULL));
-            for (int i = 0; i < str; i++) {
-                for (int j = 0; j < stb; j++) {
-                    massive[i][j] = -100 + rand() % 201;
-                }
-            }
-
-            for (int i = 0; i < str; i++) {
-                for (int j = 0; j < stb; j++) {
-                    printf("%4d ", massive[i][j]);
-                }
-                printf("\n");
-            }
-            printf("\n");
-
-            for (int j = 0; j < stb; j++) {
-                for (int i = 0; i < str; i++) {
-                    if (massive[i][j] < 0 && abs(massive[i][j]) % 2 != 0) {
-                        h[j] += abs(massive[i][j]);
-                    }
-                }
-            }
-
-            for (int i = 0; i < stb - 1; i++) {
-                for (int j = 0; j < stb - 1 - i; j++) {
-                    if (h[j] > h[j + 1]) {
-                        int t = h[j];
-                        h[j] = h[j + 1];
-                        h[j + 1] = t;
-                        for (int k = 0; k < str; k++) {
-                        int v = massive[k][j];
-                        massive[k][j] = massive[k][j + 1];
-                        massive[k][j + 1] = v;
-                        }
-                    }
-                }
-            }
+            haracteristic(massive, str, stb, h);
+            sort_matr(massive, str, stb, h);
 
             printf("Отсортированная матрица:\n");
             for (int i = 0; i < str; i++) {
@@ -157,13 +132,14 @@ int main()
                 printf("\n");
             }
             printf("\n");
-
             for (int k = 0; k < stb; k++) {
                 printf("(%2d) ", h[k]);
             }
             printf("\n");
             
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
+            free(massive);
+            free(h);
             scanf(" %d", &t);
         }
 
@@ -173,4 +149,53 @@ int main()
 
     system("pause");
     return 0;
+}
+
+int vvod(int **massive, int str, int stb) {
+    printf("Введите элементы матрицы:\n");
+    for (int i = 0; i < str; i++) {
+        for (int j = 0; j < stb; j++) {
+            printf("A[%d][%d] = ", i + 1, j + 1);
+            scanf("%d", &massive[i][j]);
+        }
+    }
+    return str;
+}
+
+int vvod_random(int **massive, int str, int stb) {
+    for (int i = 0; i < str; i++) {
+        for (int j = 0; j < stb; j++) {
+            massive[i][j] = -100 + rand() % 201;
+        }
+    }
+    return str;
+}
+
+int haracteristic(int **massive, int str, int stb, int *h) {
+    for (int j = 0; j < stb; j++) {
+        for (int i = 0; i < str; i++) {
+            if (massive[i][j] < 0 && abs(massive[i][j]) % 2 != 0) {
+                h[j] += abs(massive[i][j]);
+            }
+        }
+    }
+    return str;
+}
+
+int sort_matr(int **massive, int str, int stb, int *h) {
+    for (int i = 0; i < stb - 1; i++) {
+        for (int j = 0; j < stb - 1 - i; j++) {
+            if (h[j] > h[j + 1]) {
+                int t = h[j];
+                h[j] = h[j + 1];
+                h[j + 1] = t;
+                for (int k = 0; k < str; k++) {
+                int v = massive[k][j];
+                massive[k][j] = massive[k][j + 1];
+                massive[k][j + 1] = v;
+                }
+            }
+        }
+    }
+    return str;
 }

@@ -5,8 +5,10 @@
 #define XMAX 100.0
 
 double* full_elements(double *ptr_array, int size);
-double* sort_elements(double *ptr_array, double *ptr_array1, double *ptr_array2, double *ptr_array3, int size1, int size2, int size3, int *size);
-int* find_index(double *ptr_array, int size, int *min, int *max);
+double* sort_elements(double *ptr_array, double *ptr_array1, double *ptr_array2, double *ptr_array3, int size, int size1, int size2, int size3);
+int find_max(double *ptr_array, int size);
+int find_min(double *ptr_array, int size);
+int delete_k(double *ptr_array, int size, int k);
 int put_elements(double *ptr_array, int size);
 
 int main()
@@ -33,16 +35,26 @@ int main()
     printf("\n");
     put_elements(ptr_arr3, size3);
     printf("\n");
-    int size = 0;
-    ptr_arr = sort_elements(ptr_arr, ptr_arr1, ptr_arr2, ptr_arr3, size1, size2, size3, &size);
+
+    size1 = delete_k(ptr_arr1, size1, find_max(ptr_arr1, size1));
+    size1 = delete_k(ptr_arr1, size1, find_min(ptr_arr1, size1));
+
+    size2 = delete_k(ptr_arr2, size2, find_max(ptr_arr2, size2));
+    size2 = delete_k(ptr_arr2, size2, find_min(ptr_arr2, size2));
+
+    size3 = delete_k(ptr_arr3, size3, find_max(ptr_arr3, size3));
+    size3 = delete_k(ptr_arr3, size3, find_min(ptr_arr3, size3));
+
+    int size = size1 + size2 + size3;
+    ptr_arr = (double*)malloc(size * sizeof(double));
     if (ptr_arr == NULL) {
         printf("error");
-        return -1;
+        return 0;
     }
-    else {
-        put_elements(ptr_arr, size);
-        free(ptr_arr);
-    }
+    ptr_arr = sort_elements(ptr_arr, ptr_arr1, ptr_arr2, ptr_arr3, size, size1, size2, size3);
+    put_elements(ptr_arr, size);
+
+    free(ptr_arr);
     free(ptr_arr1);
     free(ptr_arr2);
     free(ptr_arr3);
@@ -63,41 +75,40 @@ int put_elements(double *ptr_array, int size) {
     }
     return 0;
 }
-int* find_index(double *ptr_array, int size, int *min, int *max) {
-    *min = 0;
-    *max = 0;
-    for (int i = 1; i < size; i++) {
-        if (ptr_array[i] < ptr_array[*min]) {
-            *min = i;
-        }
-        if (ptr_array[i] > ptr_array[*max]) {
-            *max = i;
+int find_max(double *ptr_array, int size) {
+    double max_ = ptr_array[0];
+    int index = 0;
+    for (int i = 0; i < size; i++) {
+        if (ptr_array[i] > max_) {
+            max_ = ptr_array[i];
+            index = i;
         }
     }
-    return min;
+    return index;
+}
+int find_min(double *ptr_array, int size) {
+    double min_ = ptr_array[0];
+    int index = 0;
+    for (int i = 0; i < size; i++) {
+        if (ptr_array[i] < min_) {
+            min_ = ptr_array[i];
+            index = i;
+        }
+    }
+    return index;
+}
+int delete_k(double *ptr_array, int size, int k) {
+    int n = size - 1;
+    for (int i = k; i < (size - 1); i++) {
+        ptr_array[i] = ptr_array[i + 1];
+    }
+    return n;
 }
 
-double* sort_elements(double *ptr_array, double *ptr_array1, double *ptr_array2, double *ptr_array3, int size1, int size2, int size3, int *size) {
-    int min1, max1, min2, max2, min3, max3;
-    find_index(ptr_array1, size1, &min1, &max1);
-    find_index(ptr_array2, size2, &min2, &max2);
-    find_index(ptr_array3, size3, &min3, &max3);
-    *size = (size1 - 2) + (size2 - 2) + (size3 - 2);
-
-    ptr_array = (double*)malloc(*size * sizeof(double));
-    if (ptr_array == NULL) {
-        printf("error");
-        return 0;
-    }
-
-    int i = 0, j = 0, k = 0, m = 0;
-    int t = 0;
-
-    while(i < *size) {
+double* sort_elements(double *ptr_array, double *ptr_array1, double *ptr_array2, double *ptr_array3, int size, int size1, int size2, int size3) {
+    int i = 0, j = 0, k = 0, m = 0, t = 0;
+    while (i < size) {
         if (t == 0) {
-            while (j < size1 && (j == min1 || j == max1)) {
-                j++;
-            }
             if (j < size1) {
                 ptr_array[i] = ptr_array1[j];
                 i++;
@@ -106,9 +117,6 @@ double* sort_elements(double *ptr_array, double *ptr_array1, double *ptr_array2,
             t = 1;
         }
         else if (t == 1) {
-            while (k < size2 && (k == min2 || k == max2)) {
-                k++;
-            }
             if (k < size2) {
                 ptr_array[i] = ptr_array2[k];
                 i++;
@@ -117,9 +125,6 @@ double* sort_elements(double *ptr_array, double *ptr_array1, double *ptr_array2,
             t = 2;
         }
         else {
-            while (m < size3 && (m == min3 || m == max3)) {
-                m++;
-            }
             if (m < size3) {
                 ptr_array[i] = ptr_array3[m];
                 i++;
