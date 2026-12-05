@@ -78,8 +78,11 @@ int main()
                 }
                 printf("\n");
             }
-            printf("\n");
             haracteristic(massive, str, stb, h);
+            for (int k = 0; k < stb; k++) {
+                printf("(%2d) ", h[k]);
+            }
+            printf("\n");
             sort_matr(massive, str, stb, h);
 
             printf("Отсортированная матрица:\n");
@@ -89,7 +92,6 @@ int main()
                 }
                 printf("\n");
             }
-            printf("\n");
             for (int k = 0; k < stb; k++) {
                 printf("(%2d) ", h[k]);
             }
@@ -136,9 +138,11 @@ int main()
                 }
                 printf("\n");
             }
-            printf("\n");
-
             haracteristic(massive, str, stb, h);
+            for (int k = 0; k < stb; k++) {
+                printf("(%2d) ", h[k]);
+            }
+            printf("\n");
             sort_matr(massive, str, stb, h);
 
             printf("Отсортированная матрица:\n");
@@ -148,12 +152,11 @@ int main()
                 }
                 printf("\n");
             }
-            printf("\n");
             for (int k = 0; k < stb; k++) {
                 printf("(%2d) ", h[k]);
             }
             printf("\n");
-            
+
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
             for (int k = 0; k < str; k++) {
                 free(massive[k]);
