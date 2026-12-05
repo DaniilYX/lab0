@@ -81,6 +81,9 @@ int main()
             }
             printf("\n");
 
+            for(int k = 0; k < str; k++) {
+                free(massive[k]);
+            }
             free(massive);
             free(h);
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
@@ -138,6 +141,9 @@ int main()
             printf("\n");
             
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
+            for (int k = 0; k < str; k++) {
+                free(massive[k]);
+            }
             free(massive);
             free(h);
             scanf(" %d", &t);
