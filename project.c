@@ -16,7 +16,7 @@ int main()
     int k, t;
     int str, stb;
     int **massive;
-    int *h;
+    int *haracteristiki;
 
     do {
         printf("***********************************************************************************************************************\n");
@@ -64,8 +64,8 @@ int main()
                     return 2;
                 }
             }
-            h = (int*)calloc(stb, sizeof(int));
-            if (h == NULL) {
+            haracteristiki = (int*)calloc(stb, sizeof(int));
+            if (haracteristiki == NULL) {
                 return 2;
             }
 
@@ -78,12 +78,12 @@ int main()
                 }
                 printf("\n");
             }
-            haracteristic(massive, str, stb, h);
+            haracteristic(massive, str, stb, haracteristiki);
             for (int k = 0; k < stb; k++) {
-                printf("(%2d) ", h[k]);
+                printf("(%2d) ", haracteristiki[k]);
             }
             printf("\n");
-            sort_matr(massive, str, stb, h);
+            sort_matr(massive, str, stb, haracteristiki);
 
             printf("Отсортированная матрица:\n");
             for (int i = 0; i < str; i++) {
@@ -93,7 +93,7 @@ int main()
                 printf("\n");
             }
             for (int k = 0; k < stb; k++) {
-                printf("(%2d) ", h[k]);
+                printf("(%2d) ", haracteristiki[k]);
             }
             printf("\n");
 
@@ -101,12 +101,12 @@ int main()
                 free(massive[k]);
             }
             free(massive);
-            free(h);
+            free(haracteristiki);
             printf("Вернуться в меню? - Да (1) / Нет (0): ");
             scanf(" %d", &t);
         }
 
-        if (k == 2) {
+        else if (k == 2) {
             srand(time(NULL));
             do {
             printf("Введите количество строк > ");
@@ -124,8 +124,8 @@ int main()
                     return 2;
                 }
             }
-            h = (int*)calloc(stb, sizeof(int));
-            if (h == NULL) {
+            haracteristiki = (int*)calloc(stb, sizeof(int));
+            if (haracteristiki == NULL) {
                 return 2;
             }
 
@@ -138,12 +138,12 @@ int main()
                 }
                 printf("\n");
             }
-            haracteristic(massive, str, stb, h);
+            haracteristic(massive, str, stb, haracteristiki);
             for (int k = 0; k < stb; k++) {
-                printf("(%2d) ", h[k]);
+                printf("(%2d) ", haracteristiki[k]);
             }
             printf("\n");
-            sort_matr(massive, str, stb, h);
+            sort_matr(massive, str, stb, haracteristiki);
 
             printf("Отсортированная матрица:\n");
             for (int i = 0; i < str; i++) {
@@ -153,7 +153,7 @@ int main()
                 printf("\n");
             }
             for (int k = 0; k < stb; k++) {
-                printf("(%2d) ", h[k]);
+                printf("(%2d) ", haracteristiki[k]);
             }
             printf("\n");
 
@@ -162,11 +162,11 @@ int main()
                 free(massive[k]);
             }
             free(massive);
-            free(h);
+            free(haracteristiki);
             scanf(" %d", &t);
         }
 
-        if (k == 3);
+        else if (k == 3);
 
     } while (t != 0);
 
