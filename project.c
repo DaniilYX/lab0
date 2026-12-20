@@ -4,7 +4,7 @@
 
 int vvod(int **massive, int str, int stb);
 int vvod_random(int **massive, int str, int stb);
-int vvod_f();
+int vvod_f(char *name, int **massive, int str, int stb);
 int haracteristic(int **massive, int str, int stb, int *h);
 int sort_matr(int **massive, int str, int stb, int *h);
 
@@ -168,7 +168,6 @@ int main()
 
         else if (k == 3);
         char fname[50];
-        FILE *out;
         printf("Введите название файла > ");
         do {
         scanf("%s", fname);
@@ -191,21 +190,9 @@ int main()
         if (haracteristiki == NULL) {
             return 2;
         }
-        out = fopen(fname, "rt");
-        if (out == NULL) {
-            printf("Ошибка открытия файла!\n");
+        if (vvod_f(fname, massive, str, stb) == 2) {
             return 2;
         }
-        for (int i = 0; i < str; i++) {
-            for (int j = 0; j < stb; j++) {
-                if (fscanf(out, "%d", &massive[i][j]) != 1) {
-                    printf("Ошибка чтения файла!\n");
-                    fclose(out);
-                    return 2;
-                }
-            }
-        }
-        fclose(out);
         printf("\n");
         printf("Исходная матрица:\n");
         for (int i = 0; i < str; i++) {
@@ -264,6 +251,25 @@ int vvod_random(int **massive, int str, int stb) {
             massive[i][j] = -100 + rand() % 201;
         }
     }
+    return str;
+}
+int vvod_f(char *name, int **massive, int str, int stb) {
+    FILE *out;
+    out = fopen(name, "rt");
+    if (out == NULL) {
+        printf("Ошибка открытия файла!\n");
+        return 2;
+    }
+    for (int i = 0; i < str; i++) {
+        for (int j = 0; j < stb; j++) {
+            if (fscanf(out, "%d", &massive[i][j]) != 1) {
+                printf("Ошибка чтения файла!\n");
+                fclose(out);
+                return 2;
+            }
+        }
+    }
+    fclose(out);
     return str;
 }
 
