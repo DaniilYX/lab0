@@ -41,7 +41,7 @@ int main()
         printf("-                                     -\n");
         printf("-     Ввод случайных чисел  - (2)     -\n");
         printf("-                                     -\n");
-        printf("-     Ввод через файл .txt  - (3)     -\n");
+        printf("-       Ввод через файл     - (3)     -\n");
         printf("-                                     -\n");
         printf("---------------------------------------\n");
 
@@ -157,20 +157,20 @@ int main()
             }
             printf("\n");
 
-            printf("Вернуться в меню? - Да (1) / Нет (0): ");
             for (int k = 0; k < str; k++) {
                 free(massive[k]);
             }
             free(massive);
             free(haracteristiki);
+            printf("Вернуться в меню? - Да (1) / Нет (0): ");
             scanf(" %d", &t);
         }
 
-        else if (k == 3);
+        else if (k == 3) {
         char fname[50];
         printf("Введите название файла > ");
-        do {
         scanf("%s", fname);
+        do {
         printf("Введите количество строк > ");
         scanf("%d", &str);
         printf("Введите количество столбцов > ");
@@ -186,11 +186,15 @@ int main()
                 return 2;
             }
         }
-        haracteristiki = (int*)calloc(stb, sizeof(int));
-        if (haracteristiki == NULL) {
+        if (vvod_f(fname, massive, str, stb) == 2) {
+            for (int i = 0; i < str; i++) {
+                free(massive[i]);
+            }
+            free(massive);
             return 2;
         }
-        if (vvod_f(fname, massive, str, stb) == 2) {
+        haracteristiki = (int*)calloc(stb, sizeof(int));
+        if (haracteristiki == NULL) {
             return 2;
         }
         printf("\n");
@@ -220,13 +224,14 @@ int main()
         }
         printf("\n");
 
-        printf("Вернуться в меню? - Да (1) / Нет (0): ");
         for (int k = 0; k < str; k++) {
             free(massive[k]);
         }
         free(massive);
         free(haracteristiki);
+        printf("Вернуться в меню? - Да (1) / Нет (0): ");
         scanf(" %d", &t);
+        }
 
     } while (t != 0);
 
