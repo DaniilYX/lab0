@@ -1,46 +1,45 @@
 #include <stdio.h>
-#include <locale.h>
 #include <stdlib.h>
 #include <time.h>
 int main()
 {
-    setlocale(LC_CTYPE, "Russian");
+    system("chcp 65001");
     srand(time(NULL));
     int m = 1 + rand() % 3;
     int k;
-    printf("Р’С‹Р±РµСЂРёС‚Рµ:\nРљР°РјРµРЅСЊ (1)\nРќРѕР¶РЅРёС†С‹ (2)\nР‘СѓРјР°РіР° (3)\n");
+    printf("Выберите:\nКамень (1)\nНожницы (2)\nБумага (3)\n");
     scanf("%d", &k);
     switch (k)
     {
         case 1:
         if (k == m) 
-            printf("РќРёС‡СЊСЏ\n");
+            printf("Ничья\n");
         else if (m == 2) 
-            printf("Р’С‹ РІС‹РёРіСЂР°Р»Рё!\n");
+            printf("Вы выиграли!\n");
         else 
-            printf("Р’С‹ РїСЂРѕРёРіСЂР°Р»Рё(\n");
+            printf("Вы проиграли(\n");
         break;
 
         case 2:
         if (k == m)
-            printf("РќРёС‡СЊСЏ");
+            printf("Ничья");
         if (m == 3)
-            printf("Р’С‹ РІС‹РёРіСЂР°Р»Рё!\n");
+            printf("Вы выиграли!\n");
         else
-            printf("Р’С‹ РїСЂРѕРёРіСЂР°Р»Рё(\n");
+            printf("Вы проиграли(\n");
         break;
 
         case 3:
         if (k == m)
-            printf("РќРёС‡СЊСЏ\n");
+            printf("Ничья\n");
         if (m == 1)
-            printf("Р’С‹ РІС‹РёРіСЂР°Р»Рё!\n");
+            printf("Вы выиграли!\n");
         else
-            printf("Р’С‹ РїСЂРѕРёРіСЂР°Р»Рё(\n");
+            printf("Вы проиграли(\n");
         break;
 
         default:
-        printf("РќРµРІРµСЂРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ!\n");
+        printf("Неверное значение!\n");
     }
     system("pause");
     return 0;

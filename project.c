@@ -167,6 +167,79 @@ int main()
         }
 
         else if (k == 3);
+        char fname[50];
+        FILE *out;
+        printf("Введите название файла > ");
+        do {
+        scanf("%s", fname);
+        printf("Введите количество строк > ");
+        scanf("%d", &str);
+        printf("Введите количество столбцов > ");
+        scanf("%d", &stb);
+        } while (str < 1 || stb < 1);
+        massive = (int**)malloc(str * sizeof(int*));
+        if (massive == NULL) {
+            return 2;
+        }
+        for (int i = 0; i < str; i++) {
+            massive[i] = (int*)malloc(stb * sizeof(int));
+            if (massive[i] == NULL) {
+                return 2;
+            }
+        }
+        haracteristiki = (int*)calloc(stb, sizeof(int));
+        if (haracteristiki == NULL) {
+            return 2;
+        }
+        out = fopen(fname, "rt");
+        if (out == NULL) {
+            printf("Ошибка открытия файла!\n");
+            return 2;
+        }
+        for (int i = 0; i < str; i++) {
+            for (int j = 0; j < stb; j++) {
+                if (fscanf(out, "%d", &massive[i][j]) != 1) {
+                    printf("Ошибка чтения файла!\n");
+                    fclose(out);
+                    return 2;
+                }
+            }
+        }
+        fclose(out);
+        printf("\n");
+        printf("Исходная матрица:\n");
+        for (int i = 0; i < str; i++) {
+            for (int j = 0; j < stb; j++) {
+                printf("%4d ", massive[i][j]);
+            }
+            printf("\n");
+        }
+        haracteristic(massive, str, stb, haracteristiki);
+        for (int k = 0; k < stb; k++) {
+            printf("(%2d) ", haracteristiki[k]);
+        }
+        printf("\n");
+        sort_matr(massive, str, stb, haracteristiki);
+
+        printf("Отсортированная матрица:\n");
+        for (int i = 0; i < str; i++) {
+            for (int j = 0; j < stb; j++) {
+                printf("%4d ", massive[i][j]);
+            }
+            printf("\n");
+        }
+        for (int k = 0; k < stb; k++) {
+            printf("(%2d) ", haracteristiki[k]);
+        }
+        printf("\n");
+
+        printf("Вернуться в меню? - Да (1) / Нет (0): ");
+        for (int k = 0; k < str; k++) {
+            free(massive[k]);
+        }
+        free(massive);
+        free(haracteristiki);
+        scanf(" %d", &t);
 
     } while (t != 0);
 
