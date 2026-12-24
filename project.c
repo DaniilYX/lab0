@@ -136,7 +136,7 @@ int main()
         }
 
         else if (k == 3) {
-            char fname[257];
+            char fname[256];
             do {
             printf("Введите количество строк > ");
             scanf("%d", &str);
