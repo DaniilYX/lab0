@@ -5,8 +5,8 @@
 int** vvod(int **massive, int str, int stb);
 int** vvod_random(int **massive, int str, int stb);
 int vvod_f(char *name, int **massive, int str, int stb);
-int printed(int **massive, int str, int stb);
-int printed_haracteristic(int *h, int stb);
+void printed(int **massive, int str, int stb);
+void printed_haracteristic(int *h, int stb);
 int* haracteristic(int **massive, int str, int stb, int *h);
 int** sort_matr(int **massive, int str, int stb, int *h);
 
@@ -14,11 +14,13 @@ int** sort_matr(int **massive, int str, int stb, int *h);
 int main()
 {
     system("chcp 65001");
+    srand(time(NULL));
 
     int k, t;
     int str, stb;
-    int **massive;
-    int *haracteristiki;
+    int **massive = NULL;
+    int *haracteristiki = NULL;
+    char fname[256];
 
     do {
         printf("***********************************************************************************************************************\n");
@@ -36,6 +38,25 @@ int main()
         printf("          рассматриваются два соседних элемента, если первый элемент меньше второго, программа идет дальше, иначе их необходимо поменять местами, так после\n");
         printf("          первого прохода по всем элементам в конце будет находиться самый большой.\n");
         printf("\n");
+        do {
+            printf("Введите количество строк > ");
+            scanf("%d", &str);
+            printf("Введите количество столбцов > ");
+            scanf("%d", &stb);
+        } while (str < 1 || stb < 1);
+
+        massive = (int**)malloc(str * sizeof(int*));
+        if (massive != NULL) {
+            for (int i = 0; i < str; i++) {
+            massive[i] = (int*)malloc(stb * sizeof(int));
+            }
+        }
+        haracteristiki = (int*)calloc(stb, sizeof(int));
+        if (haracteristiki == NULL) {
+            printf("Ошибка!\n");
+            return -1;
+        }
+
         printf("---------------------------------------\n");
         printf("- Выберите способ заполнения матрицы: -\n");
         printf("-                                     -\n");
@@ -49,33 +70,16 @@ int main()
         scanf("%d", &k);
 
         if (k == 1) {
-            do {
-            printf("Введите количество строк > ");
-            scanf("%d", &str);
-            printf("Введите количество столбцов > ");
-            scanf("%d", &stb);
-            } while (str < 1 || stb < 1);
-            massive = (int**)malloc(str * sizeof(int*));
-            if (massive == NULL) {
-                return 2;
-            }
-            for (int i = 0; i < str; i++) {
-                massive[i] = (int*)malloc(stb * sizeof(int));
-                if (massive[i] == NULL) {
-                    return 2;
-                }
-            }
-            haracteristiki = (int*)calloc(stb, sizeof(int));
-            if (haracteristiki == NULL) {
-                return 2;
-            }
             printf("\n");
             vvod(massive, str, stb);
             printf("Исходная матрица:\n");
             printed(massive, str, stb);
+
             haracteristic(massive, str, stb, haracteristiki);
+
             printed_haracteristic(haracteristiki, stb);
             printf("\n");
+
             sort_matr(massive, str, stb, haracteristiki);
             printf("Отсортированная матрица:\n");
             printed(massive, str, stb);
@@ -92,34 +96,16 @@ int main()
         }
 
         else if (k == 2) {
-            srand(time(NULL));
-            do {
-            printf("Введите количество строк > ");
-            scanf("%d", &str);
-            printf("Введите количество столбцов > ");
-            scanf("%d", &stb);
-            } while (str < 1 || stb < 1);
-            massive = (int**)malloc(str * sizeof(int*));
-            if (massive == NULL) {
-                return 2;
-            }
-            for (int i = 0; i < str; i++) {
-                massive[i] = (int*)malloc(stb * sizeof(int));
-                if (massive[i] == NULL) {
-                    return 2;
-                }
-            }
-            haracteristiki = (int*)calloc(stb, sizeof(int));
-            if (haracteristiki == NULL) {
-                return 2;
-            }
             printf("\n");
             vvod_random(massive, str, stb);
             printf("Исходная матрица:\n");
             printed(massive, str, stb);
+
             haracteristic(massive, str, stb, haracteristiki);
+
             printed_haracteristic(haracteristiki, stb);
             printf("\n");
+
             sort_matr(massive, str, stb, haracteristiki);
             printf("Отсортированная матрица:\n");
             printed(massive, str, stb);
@@ -136,39 +122,23 @@ int main()
         }
 
         else if (k == 3) {
-            char fname[256];
-            do {
-            printf("Введите количество строк > ");
-            scanf("%d", &str);
-            printf("Введите количество столбцов > ");
-            scanf("%d", &stb);
-            } while (str < 1 || stb < 1);
-            massive = (int**)malloc(str * sizeof(int*));
-            if (massive == NULL) {
-                return 2;
-            }
-            for (int i = 0; i < str; i++) {
-                massive[i] = (int*)malloc(stb * sizeof(int));
-                if (massive[i] == NULL) {
-                    return 2;
-                }
-            }
-
             do {
             printf("Введите имя файла > ");
             scanf("%s", fname);
+            if (vvod_f(fname, massive, str, stb) == -1) {
+                return 0;
+            }
             } while ((vvod_f(fname, massive, str, stb) == 2));
 
-            haracteristiki = (int*)calloc(stb, sizeof(int));
-            if (haracteristiki == NULL) {
-                return 2;
-            }
             printf("\n");
             printf("Исходная матрица:\n");
             printed(massive, str, stb);
+
             haracteristic(massive, str, stb, haracteristiki);
+
             printed_haracteristic(haracteristiki, stb);
             printf("\n");
+
             sort_matr(massive, str, stb, haracteristiki);
             printf("Отсортированная матрица:\n");
             printed(massive, str, stb);
@@ -219,7 +189,7 @@ int vvod_f(char *name, int **massive, int str, int stb) {
             if (fscanf(out, "%d", &massive[i][j]) != 1) {
                 printf("Ошибка чтения файла!\n");
                 fclose(out);
-                return 2;
+                return -1;
             }
         }
     }
@@ -227,21 +197,19 @@ int vvod_f(char *name, int **massive, int str, int stb) {
     return 0;
 }
 
-int printed(int **massive, int str, int stb) {
+void printed(int **massive, int str, int stb) {
     for (int i = 0; i < str; i++) {
         for (int j = 0; j < stb; j++) {
             printf("%4d ", massive[i][j]);
         }
         printf("\n");
     }
-    return 0;
 }
 
-int printed_haracteristic(int *h, int stb) {
+void printed_haracteristic(int *h, int stb) {
     for (int i = 0; i < stb; i++) {
         printf("(%2d) ", h[i]);
     }
-    return 0;
 }
 
 int* haracteristic(int **massive, int str, int stb, int *h) {
